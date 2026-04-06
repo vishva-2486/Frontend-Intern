@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4 | Interactive Button</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            transition: background-color 0.3s ease;  
+            background-color: #f0f4fa;               
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(6px);
+            padding: 2.5rem 3rem;
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 6px 12px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.5);
+            text-align: center;
+        }
+        button {
+            background: #1e2b3c;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 1rem 2.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #0f1a24, 0 6px 20px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+            transition: all 0.08s linear;
+            border: 1px solid #3e536a;
+        }
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #0f1a24, 0 8px 18px rgba(0,0,0,0.15);
+        }
+        .hint {
+            margin-top: 1.2rem;
+            font-size: 1rem;
+            color: #1e2f40;
+            background: rgba(255,255,255,0.5);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+<body id="mainBody">
+    <div class="card">
+        <button id="colorChangerBtn">Click the Button to Change Background</button>
+        <div class="hint">Task 4 --> Interactive button with Background change</div>
+    </div>
+<script>
+    (function() {
+        "use strict";
+        const button = document.getElementById('colorChangerBtn');
+        const body = document.getElementById('mainBody');
+        const targetBody = body || document.body;
+        const colorPalette = ['white','yellow','green','blue','violet','pink','black'];
+        function getRandomColorDifferentFrom(currentColor) {
+            let newColor;
+            do {
+                const randomIndex = Math.floor(Math.random() * colorPalette.length);
+                newColor = colorPalette[randomIndex];
+            } while (newColor === currentColor && colorPalette.length > 1);
+            return newColor;
+        }
+        button.addEventListener('click', function() {
+            let currentBg = targetBody.style.backgroundColor;
+            const lastColor = targetBody.getAttribute('data-last-bg') || '#f0f4fa';
+            let newRandomColor;
+            do {
+                const randIdx = Math.floor(Math.random() * colorPalette.length);
+                newRandomColor = colorPalette[randIdx];
+            } while (newRandomColor === lastColor && colorPalette.length > 1);
+            targetBody.style.backgroundColor = newRandomColor;
+            targetBody.setAttribute('data-last-bg', newRandomColor);
+        });
+        if (!targetBody.hasAttribute('data-last-bg')) {
+            targetBody.setAttribute('data-last-bg', '#f0f4fa');
+        }
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+$primary-color: #0d6efd;
+$secondary-color: #212529;
+$text-color: #ffffff;
+$padding: 20px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+}
+.navbar {
+  background-color: $secondary-color;
+  padding: $padding;
+  a {
+    color: $text-color;
+    text-decoration: none;
+    margin: 0 10px;
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+.hero {
+  background-color: $primary-color;
+  color: $text-color;
+  text-align: center;
+  padding: 60px;
+  h1 {
+    font-size: 40px;
+  }
+  button {
+    background-color: white;
+    color: $primary-color;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    &:hover {
+      background-color: darken(white, 10%);
+    }
+  }
+}
+.card {
+  background: white;
+  padding: $padding;
+  margin: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  h3 {
+    color: $primary-color;
+  }
+  p {
+    color: #333;
+  }
+  button {
+    background-color: $primary-color;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    &:hover {
+      background-color: darken($primary-color, 10%);
+    }
+  }
+}
